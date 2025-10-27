@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Item List</title>
+</head>
+<body>
+    <h1>Available Items</h1>
+
+    <ul>
+        {% for item in items %}
+            <li>{{ item.name }} - {{ item.description }}</li>
+        {% empty %}
+            <li>No items yet.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'generate_ai_test' %}">Generate AI Tests</a>
+</body>
+</html>

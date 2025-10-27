@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test Blog Page</title>
+</head>
+<body>
+<h1>My Test Blog</h1>
+<!-- Using a Django template variable that may be missing -->
+<p>Title: {{ post.titl }}</p> <!-- 'titl' is misspelled on purpose -->
+
+
+<!-- Unclosed tag below (intentional HTML error) -->
+<div>
+<p>Content: {{ post.content }}</p>
+
+
+<!-- Bad Django template tag (missing closing brace) -->
+{% if post.author %
+<p>Author: {{ post.author }}</p>
+{% endif %}
+
+
+</body>
+</html>

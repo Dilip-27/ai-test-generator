@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Test Generator</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #f9fafc;
+            margin: 40px;
+        }
+        h1 { color: #222; }
+        form {
+            margin-bottom: 30px;
+            background: #fff;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        }
+        input[type="text"] {
+            padding: 8px;
+            width: 400px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover { background: #0056b3; }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+        th {
+            background: #f3f4f6;
+            color: #333;
+        }
+        .Pass {
+            color: green;
+            font-weight: 600;
+        }
+        .Fail {
+            color: red;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧠 AI Test Generator</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>URL to analyze:</label>
+        <input type="text" name="url" value="{{ url|default:'http://127.0.0.1:8000/' }}">
+        <button type="submit">Generate Test</button>
+    </form>
+
+    {% if file_path %}
+        <p>✅ AI-generated test saved: <strong>{{ file_path }}</strong></p>
+    {% endif %}
+
+    {% if checks %}
+        <h2>🧪 Test Dashboard</h2>
+        <table>
+            <tr>
+                <th>Check Description</th>
+                <th>Status</th>
+            </tr>
+            {% for check in checks %}
+            <tr>
+                <td>{{ check.desc }}</td>
+                <td class="{{ check.status }}">{{ check.status }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No test results found.</p>
+    {% endif %}
+</body>
+</html>

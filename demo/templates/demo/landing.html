@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BirthPage - Welcome</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Animated gradient background */
+    body {
+      background: linear-gradient(270deg, #6C63FF, #FF6584, #4ade80);
+      background-size: 600% 600%;
+      animation: gradientBG 15s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* Glassmorphism container */
+    .hero-container {
+      backdrop-filter: blur(15px);
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 60px 40px;
+      text-align: center;
+      max-width: 800px;
+      width: 90%;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-container h1 {
+      font-size: 3rem;
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .hero-container p {
+      font-size: 1.2rem;
+      color: #f0f0f0;
+      margin-bottom: 40px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .hero-container .btn {
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+      margin: 0 10px;
+      display: inline-block;
+    }
+
+    .hero-container .btn:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transform: translateY(-3px);
+    }
+
+    /* Additional cards section */
+    .features {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 60px;
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 30px;
+      width: 250px;
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255,255,255,0.2);
+    }
+
+    .feature-card h3 {
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 800px) {
+      .features {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero-container">
+    <h1>Welcome to BirthPage</h1>
+    <p>Your ultimate platform to create, share, and celebrate digital milestones.</p>
+    <a href="#" class="btn">Get Started</a>
+    <a href="#" class="btn">Learn More</a>
+
+    <div class="features">
+      <div class="feature-card">
+        <h3>Create Pages</h3>
+        <p>Design beautiful personalized pages for birthdays, anniversaries, and milestones.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Share Easily</h3>
+        <p>Share your creations with friends and family effortlessly on social media.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Celebrate Moments</h3>
+        <p>Track and celebrate every important life moment with style and ease.</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
